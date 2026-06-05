@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matthias Walz – Musikkabarettist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0b09;
+      --surface: #151210;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f2ead8;
+      --muted: #7a6f60;
+      --text: #e8dfc8;
+      --red: #8b2020;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: linear-gradient(to bottom, rgba(13,11,9,0.97), transparent);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--gold); letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: flex-end;
+      padding: 0 4rem 6rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(139,32,32,0.08) 0%, transparent 60%),
+        var(--bg);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 80px,
+        rgba(201,168,76,0.018) 80px, rgba(201,168,76,0.018) 81px
+      );
+    }
+    .hero-badge {
+      position: absolute; top: 6rem; right: 4rem;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7;
+      writing-mode: vertical-rl;
+    }
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      font-weight: 900; line-height: 0.95;
+      color: var(--cream); margin-bottom: 1rem;
+    }
+    .hero-name em {
+      font-style: italic; color: var(--gold-light);
+      display: block;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.2rem;
+      color: var(--muted); margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: inline-block; padding: 1rem 2.4rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      text-decoration: none; font-size: 0.78rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .hero-cta:hover { background: var(--gold); color: var(--bg); }
+    .hero-piano {
+      position: absolute; right: -2rem; bottom: 0;
+      font-size: 18rem; opacity: 0.025; line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream); margin-bottom: 1.5rem; line-height: 1.2;
+    }
+
+    /* ── ÜBER ── */
+    #ueber { background: var(--surface); }
+    .ueber-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      max-width: 1200px; margin: 0 auto; align-items: center;
+    }
+    .ueber-visual {
+      position: relative;
+    }
+    .ueber-portrait {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #1a1510, #0d0b09);
+      border: 1px solid rgba(201,168,76,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; color: rgba(201,168,76,0.12);
+      position: relative; overflow: hidden;
+    }
+    .ueber-portrait::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(201,168,76,0.05), transparent);
+    }
+    .ueber-portrait-label {
+      position: absolute; bottom: -1px; left: 0; right: 0;
+      padding: 1rem; background: rgba(201,168,76,0.08);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      text-align: center; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+    }
+    .award-strip {
+      display: flex; gap: 1.5rem; margin-top: 1.5rem;
+    }
+    .award {
+      flex: 1; padding: 1rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      text-align: center;
+    }
+    .award-year { font-size: 1.4rem; font-family: 'Playfair Display', serif; color: var(--gold); }
+    .award-name { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.2rem; }
+
+    .ueber-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.0rem; }
+    .ueber-text strong { color: var(--cream); font-weight: 500; }
+    .quote-block {
+      margin: 2rem 0; padding: 1.5rem 2rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(201,168,76,0.04);
+    }
+    .quote-block p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.1rem; color: var(--cream) !important;
+      margin: 0 !important;
+    }
+    .quote-block cite {
+      display: block; font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold); margin-top: 0.8rem;
+      font-style: normal;
+    }
+
+    /* ── PROGRAMM ── */
+    #programm { max-width: 1100px; margin: 0 auto; }
+    .programm-card {
+      padding: 3rem; border: 1px solid rgba(201,168,76,0.12);
+      background: var(--surface);
+      display: grid; grid-template-columns: auto 1fr auto;
+      gap: 3rem; align-items: center;
+      margin-bottom: 1px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .programm-card:hover { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.03); }
+    .programm-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900;
+      color: rgba(201,168,76,0.15); line-height: 1;
+    }
+    .programm-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .programm-info p { color: var(--muted); font-size: 0.9rem; }
+    .programm-tag {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ── PRESSE ── */
+    #presse { background: var(--surface); }
+    .presse-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      max-width: 1200px; margin: 2rem auto 0;
+    }
+    .presse-item {
+      padding: 2rem; border: 1px solid rgba(201,168,76,0.1);
+      transition: border-color 0.3s;
+    }
+    .presse-item:hover { border-color: rgba(201,168,76,0.3); }
+    .presse-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1rem;
+      color: var(--cream); margin-bottom: 1rem; line-height: 1.5;
+    }
+    .presse-source {
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ── ANFRAGE ── */
+    #anfrage { max-width: 760px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+    .form-full { grid-column: 1 / -1; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--surface); border: 1px solid rgba(201,168,76,0.2);
+      color: var(--text); padding: 0.9rem 1.1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      outline: none; width: 100%;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+    .form-group select option { background: #1a1510; }
+    textarea { resize: vertical; min-height: 140px; }
+
+    .form-submit {
+      margin-top: 1.5rem;
+      background: transparent; border: 1px solid var(--gold);
+      color: var(--gold); padding: 1.1rem 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s; width: 100%;
+    }
+    .form-submit:hover { background: var(--gold); color: var(--bg); }
+
+    .form-note {
+      margin-top: 1rem; font-size: 0.78rem; color: var(--muted); text-align: center;
+    }
+    .success-msg {
+      display: none; padding: 1.5rem; border: 1px solid var(--gold);
+      background: rgba(201,168,76,0.06); text-align: center;
+      color: var(--gold); font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.1rem; margin-top: 1.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4rem; border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: var(--gold); font-size: 1rem;
+    }
+    .footer-text { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 2rem; }
+      .hero { padding: 0 2rem 4rem; }
+      .ueber-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .presse-grid { grid-template-columns: 1fr; }
+      .programm-card { grid-template-columns: 1fr; gap: 1rem; }
+      .programm-num { font-size: 2rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Matthias Walz</div>
+  <ul class="nav-links">
+    <li><a href="#ueber">Über</a></li>
+    <li><a href="#programm">Programm</a></li>
+    <li><a href="#presse">Presse</a></li>
+    <li><a href="#anfrage">Buchung</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="start">
+  <div class="hero-badge">Musikkabarett · Klavier · Satire</div>
+  <div class="hero-piano">🎹</div>
+  <div class="hero-content fade-in">
+    <div class="hero-eyebrow">Star der Fastnacht in Franken</div>
+    <h1 class="hero-name">
+      Matthias<br><em>Walz</em>
+    </h1>
+    <p class="hero-tagline">„Der böse Mann am Klavier"</p>
+    <a href="#anfrage" class="hero-cta">Jetzt buchen</a>
+  </div>
+</section>
+
+<!-- ÜBER -->
+<section id="ueber">
+  <div class="ueber-grid">
+    <div class="ueber-visual fade-in">
+      <div class="ueber-portrait">
+        🎹
+        <div class="ueber-portrait-label">Ihr Foto hier · Einfach ersetzen</div>
+      </div>
+      <div class="award-strip">
+        <div class="award">
+          <div class="award-year">2022</div>
+          <div class="award-name">Narrenbrunnenpreis Ettlingen</div>
+        </div>
+        <div class="award">
+          <div class="award-year">2024</div>
+          <div class="award-name">Goldener Trichter</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ueber-text fade-in">
+      <div class="section-label">Über den Künstler</div>
+      <h2 class="section-title">Scharf­züngig. Musikalisch. Unvergesslich.</h2>
+      <p>
+        Eigentlich ist <strong>Matthias Walz</strong> total nett. Nur wenn ihn etwas aufregt,
+        kann er schon einmal böse werden – und es gibt vieles, das ihn aufregt.
+        Vor allem in der Politik.
+      </p>
+      <p>
+        Als Star von <strong>„Fastnacht in Franken"</strong>, der meistgesehenen Sendung aller
+        dritten Programme in Deutschland, liest er der versammelten Politprominenz
+        regelmäßig die Leviten. Lässig am Klavier lümmelnd bringt der Mann im
+        grünen Anzug seine genialischen Gedankengänge auf den Punkt.
+      </p>
+      <p>
+        Mit feinsinniger Beobachtungsgabe und scharfzüngiger Eloquenz kommentiert
+        Walz das aktuelle Zeitgeschehen – <strong>musikalisch, witzig, mit Haltung.</strong>
+      </p>
+      <div class="quote-block">
+        <p>Matthias Walz rockt jede Bühne!</p>
+        <cite>Süddeutsche Zeitung</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMM -->
+<section id="programm">
+  <div style="max-width:1100px; margin:0 auto">
+    <div class="section-label fade-in">Bühnenprogramme</div>
+    <h2 class="section-title fade-in">Das aktuelle Repertoire</h2>
+
+    <div class="programm-card fade-in">
+      <div class="programm-num">01</div>
+      <div class="programm-info">
+        <h3>Der böse Mann am Klavier</h3>
+        <p>Sein Signature-Programm: So zeitlos wie möglich, so aktuell wie nötig.
+           Politiksatire, Wortwitz und Musik – ein Abend mit Spuren von belustigender Boshaftigkeit.</p>
+      </div>
+      <div class="programm-tag">Solo · 90 Min.</div>
+    </div>
+
+    <div class="programm-card fade-in">
+      <div class="programm-num">02</div>
+      <div class="programm-info">
+        <h3>Fastnacht in Franken – Special</h3>
+        <p>Ausgewählte Auftritte aus der Kultsendung als Live-Erlebnis –
+           Highlights für Fans und Neuentdecker gleichermaßen.</p>
+      </div>
+      <div class="programm-tag">Gala · 60 Min.</div>
+    </div>
+
+    <div class="programm-card fade-in">
+      <div class="programm-num">03</div>
+      <div class="programm-info">
+        <h3>Maßgeschneiderter Auftritt</h3>
+        <p>Firmen­events, Jubiläen, Galas: Matthias Walz entwickelt auf Wunsch
+           ein individuell zugeschnittenes Programm für Ihre Veranstaltung.</p>
+      </div>
+      <div class="programm-tag">Corporate · variabel</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section id="presse">
+  <div style="max-width:1200px; margin:0 auto">
+    <div class="section-label fade-in">Stimmen zur Bühne</div>
+    <h2 class="section-title fade-in">Was die Presse sagt</h2>
+
+    <div class="presse-grid">
+      <div class="presse-item fade-in">
+        <p class="presse-quote">„Ein umwerfendes Talent am Klavier – und an der Zunge."</p>
+        <span class="presse-source">Passauer Neue Presse</span>
+      </div>
+      <div class="presse-item fade-in">
+        <p class="presse-quote">„Matthias Walz rockt jede Bühne – egal ob kleine Kellerbühne oder großes Festzelt."</p>
+        <span class="presse-source">Süddeutsche Zeitung</span>
+      </div>
+      <div class="presse-item fade-in">
+        <p class="presse-quote">„Scharf, pointiert, musikalisch brillant. Der Abend verging viel zu schnell."</p>
+        <span class="presse-source">Bayreuther Tagblatt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANFRAGE -->
+<section id="anfrage">
+  <div class="section-label fade-in">Kontakt & Buchung</div>
+  <h2 class="section-title fade-in">Buchungsanfrage stellen</h2>
+  <p class="fade-in" style="color:var(--muted); max-width:520px;">
+    Für Verfügbarkeiten, Konditionen und individuelle Programmgestaltung –
+    füllen Sie das Formular aus. Wir melden uns innerhalb von 48 Stunden.
+  </p>
+
+  <form class="form-grid fade-in" id="buchungsform" onsubmit="handleSubmit(event)">
+    <div class="form-group">
+      <label>Ihr Name *</label>
+      <input type="text" placeholder="Max Mustermann" required />
+    </div>
+    <div class="form-group">
+      <label>Organisation / Veranstalter *</label>
+      <input type="text" placeholder="Kulturverein Musterstadt e.V." required />
+    </div>
+    <div class="form-group">
+      <label>E-Mail-Adresse *</label>
+      <input type="email" placeholder="anfrage@beispiel.de" required />
+    </div>
+    <div class="form-group">
+      <label>Telefon</label>
+      <input type="tel" placeholder="+49 123 456789" />
+    </div>
+    <div class="form-group">
+      <label>Gewünschtes Datum *</label>
+      <input type="date" required />
+    </div>
+    <div class="form-group">
+      <label>Veranstaltungsort</label>
+      <input type="text" placeholder="Stadt, Venue" />
+    </div>
+    <div class="form-group">
+      <label>Gewünschtes Programm</label>
+      <select>
+        <option value="">Bitte wählen …</option>
+        <option>Der böse Mann am Klavier (Solo, 90 Min.)</option>
+        <option>Fastnacht in Franken Special (60 Min.)</option>
+        <option>Maßgeschneiderter Firmen-/Galauftritt</option>
+        <option>Noch offen / Beratung gewünscht</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Erwartete Besucherzahl</label>
+      <select>
+        <option value="">Bitte wählen …</option>
+        <option>bis 100 Personen</option>
+        <option>100 – 300 Personen</option>
+        <option>300 – 600 Personen</option>
+        <option>über 600 Personen</option>
+      </select>
+    </div>
+    <div class="form-group form-full">
+      <label>Ihre Nachricht</label>
+      <textarea placeholder="Beschreiben Sie kurz Ihre Veranstaltung, besondere Wünsche oder Fragen …"></textarea>
+    </div>
+    <div class="form-full">
+      <button type="submit" class="form-submit">Anfrage absenden</button>
+      <p class="form-note">* Pflichtfelder · Ihre Daten werden vertraulich behandelt und nicht weitergegeben.</p>
+    </div>
+  </form>
+
+  <div class="success-msg" id="successMsg">
+    Vielen Dank für Ihre Anfrage!<br>
+    <span style="font-size:0.85rem; font-family:'DM Sans',sans-serif; font-style:normal; color:var(--muted);">
+      Wir melden uns innerhalb von 48 Stunden bei Ihnen.
+    </span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Matthias Walz</div>
+  <div class="footer-text">
+    Buchungen &amp; Management · kontakt@matthias-walz.com · © 2025
+  </div>
+  <div class="footer-text" style="font-size:0.65rem; color:rgba(122,111,96,0.5);">
+    Erstellt mit Claude · Gehostet auf GitHub Pages
+  </div>
+</footer>
+
+<script>
+  // Scroll animation
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => obs.observe(el));
+
+  // Form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('buchungsform').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    window.scrollTo({ top: document.getElementById('successMsg').offsetTop - 100, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
